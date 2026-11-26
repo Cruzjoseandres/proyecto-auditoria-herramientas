@@ -22,7 +22,7 @@ services:
       - "-c"
       - "log_disconnections=off"
     ports:
-      - "5433:5432"
+      - "127.0.0.1:5433:5432"
     volumes:
       - ./db/init.sql:/docker-entrypoint-initdb.d/01_init.sql:ro
       - ./db/init_backups.sh:/docker-entrypoint-initdb.d/02_init_backups.sh:ro
@@ -45,7 +45,7 @@ services:
       db:
         condition: service_healthy
     ports:
-      - "8085:8080"
+      - "127.0.0.1:8085:8080"
     networks:
       elbuensaber_net:
         ipv4_address: 172.28.0.20
