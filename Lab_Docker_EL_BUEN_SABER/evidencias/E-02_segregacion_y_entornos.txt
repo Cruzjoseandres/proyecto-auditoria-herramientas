@@ -1,0 +1,34 @@
+     datname      | tamano  
+------------------+---------
+ elbuensaber_dev  | 7607 kB
+ elbuensaber_prod | 7791 kB
+ elbuensaber_qa   | 7599 kB
+ postgres         | 7433 kB
+(4 rows)
+
+ table_schema |   table_name   
+--------------+----------------
+ public       | calificaciones
+ public       | estudiantes
+ public       | pagos
+ public       | universidades
+(4 rows)
+
+ id_universidad | total_estudiantes 
+----------------+-------------------
+ UNI-01         |                 2
+ UNI-02         |                 1
+ UNI-03         |                 1
+ UNI-04         |                 1
+ UNI-05         |                 1
+ UNI-06         |                 1
+(6 rows)
+
+   tablename    | rowsecurity 
+----------------+-------------
+ calificaciones | f
+ estudiantes    | f
+ pagos          | f
+ universidades  | f
+(4 rows)
+

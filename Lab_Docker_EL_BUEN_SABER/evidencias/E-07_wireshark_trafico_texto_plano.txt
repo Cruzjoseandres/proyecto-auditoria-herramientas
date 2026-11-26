@@ -1,0 +1,23 @@
+        Request URI: /api/login
+    Host: 172.28.0.20:8080\r\n
+    [Full request URI: http://172.28.0.20:8080/api/login]
+        Member: usuario
+            [Path with value: /usuario:app_saas_admin]
+            [Member with value: usuario:app_saas_admin]
+            Key: usuario
+            [Path: /usuario]
+        Member: password
+            [Path with value: /password:lab_app_pass]
+            [Member with value: password:lab_app_pass]
+            Key: password
+            [Path: /password]
+    [Request URI: /api/login]
+    [Full request URI: http://172.28.0.20:8080/api/login]
+        Member: usuario
+            [Path with value: /usuario:app_saas_admin]
+            [Member with value: usuario:app_saas_admin]
+            Key: usuario
+            [Path: /usuario]
+        Request URI: /api/notas?estudiante_id=1
+    Host: 172.28.0.20:8080\r\n
+    [Full request URI: http://172.28.0.20:8080/api/notas?estudiante_id=1]

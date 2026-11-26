@@ -1,0 +1,55 @@
+﻿=== E-11: CONEXIONES Y PUERTOS EN ESCUCHA (EQUIVALENTE TCPVIEW) ===
+Fecha de recoleccion: 2026-11-25 23:46:20
+
+[1] PUERTOS TCP EN ESCUCHA (LISTEN) CON PROCESO ASOCIADO
+
+LocalAddress              LocalPort  State   PID ProcessName          
+------------              ---------  -----   --- -----------          
+::                               80 Listen 16136 com.docker.backend   
+::1                              80 Listen   968 wslrelay             
+127.0.0.1                        80 Listen   968 wslrelay             
+::                              135 Listen   964 svchost              
+0.0.0.0                         135 Listen   964 svchost              
+26.146.11.77                    139 Listen     4 System               
+192.168.1.102                   139 Listen     4 System               
+172.21.0.1                      139 Listen     4 System               
+::                              443 Listen 16136 com.docker.backend   
+::1                             443 Listen   968 wslrelay             
+127.0.0.1                       443 Listen   968 wslrelay             
+::                              445 Listen     4 System               
+0.0.0.0                        5040 Listen  8952 svchost              
+127.0.0.1                      5354 Listen  3908 mDNSResponder        
+::                             5357 Listen     4 System               
+::                             5432 Listen 16136 com.docker.backend   
+127.0.0.1                      5432 Listen   968 wslrelay             
+::1                            5432 Listen   968 wslrelay             
+0.0.0.0                        6768 Listen  2924 Orca                 
+0.0.0.0                        7070 Listen  3892 AnyDesk              
+::                             7070 Listen  3892 AnyDesk              
+127.0.0.1                      8053 Listen  6260 FortiSSLVPNdaemon    
+::1                            8080 Listen   968 wslrelay             
+127.0.0.1                      8080 Listen   968 wslrelay             
+::                             8080 Listen 16136 com.docker.backend   
+::1                            8081 Listen   968 wslrelay             
+::                             8081 Listen 16136 com.docker.backend   
+127.0.0.1                      8081 Listen   968 wslrelay             
+127.0.0.1                      8082 Listen   968 wslrelay             
+::1                            8082 Listen   968 wslrelay             
+::                             8082 Listen 16136 com.docker.backend   
+100.89.82.36                  38698 Listen  8588 tailscaled           
+0.0.0.0                       40411 Listen   860 services             
+::                            40411 Listen   860 services             
+::1                           42050 Listen  8064 OneDrive.Sync.Service
+fd7a:115c:a1e0::e932:5224     46059 Listen  8588 tailscaled           
+0.0.0.0                       49664 Listen   876 lsass                
+::                            49664 Listen   876 lsass                
+::                            49665 Listen   692 wininit              
+0.0.0.0                       49665 Listen   692 wininit              
+::                            49666 Listen  1292 svchost              
+0.0.0.0                       49666 Listen  1292 svchost              
+::                            49667 Listen  1712 svchost              
+0.0.0.0                       49667 Listen  1712 svchost              
+::                            52846 Listen  3756 spoolsv              
+
+
+

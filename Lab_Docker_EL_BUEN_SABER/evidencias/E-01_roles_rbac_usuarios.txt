@@ -1,0 +1,9 @@
+        rolname        | rolsuper | rolcreaterole | rolcreatedb | rolcanlogin | rolvaliduntil 
+-----------------------+----------+---------------+-------------+-------------+---------------
+ app_saas_admin        | t        | f             | f           | t           | 
+ demo_guest            | f        | f             | f           | t           | 
+ dev_exempleado_carlos | t        | f             | f           | t           | 
+ postgres              | t        | t             | t           | t           | 
+ soporte_ti            | t        | f             | f           | t           | 
+(5 rows)
+

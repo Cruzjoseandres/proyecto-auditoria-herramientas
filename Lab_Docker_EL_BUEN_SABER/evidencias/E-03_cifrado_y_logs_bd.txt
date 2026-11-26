@@ -1,0 +1,20 @@
+        name         |    setting    
+---------------------+---------------
+ listen_addresses    | *
+ log_connections     | off
+ log_disconnections  | off
+ log_statement       | none
+ logging_collector   | off
+ password_encryption | scram-sha-256
+ ssl                 | off
+(7 rows)
+
+ id_estudiante | id_universidad | ci_documento |           correo           | password_portal 
+---------------+----------------+--------------+----------------------------+-----------------
+             1 | UNI-01         | 8241901-SC   | ana.rojas@ejemplo-u1.edu   | ana2026
+             2 | UNI-01         | 7910234-SC   | luis.castro@ejemplo-u1.edu | luis1234
+             3 | UNI-02         | 6349120-SC   | camila.p@ejemplo-u2.edu    | camila99
+             4 | UNI-03         | 5412890-CB   | diego.m@ejemplo-u3.edu     | diego2026
+             5 | UNI-04         | 4891023-LP   | sofia.v@ejemplo-u4.edu     | sofia456
+(5 rows)
+

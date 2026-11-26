@@ -1,0 +1,47 @@
+﻿=== E-10: INVENTARIO DE HOST Y SERVICIOS (EQUIVALENTE WINAUDIT) ===
+Fecha de recoleccion: 2026-11-25 23:46:15
+
+[1] SISTEMA OPERATIVO Y HARDWARE
+SO: Microsoft Windows 10 Pro | Version: 10.0.19045 | Build: 19045 | Arquitectura: 64 bits
+Ultimo arranque: 11/25/2026 14:53:02
+RAM total (GB): 15.89 | Procesadores logicos: 4
+
+[2] PARCHES RECIENTES (HOTFIXES - TOP 10)
+
+HotFixID  Description     InstalledOn       
+--------  -----------     -----------       
+KB5126256 Security Update 09/09/2026 0:00:00
+KB5072653 Security Update 29/11/2025 0:00:00
+KB5071982 Security Update 29/11/2025 0:00:00
+KB5071959 Security Update 29/11/2025 0:00:00
+KB5011056 Update          29/11/2025 0:00:00
+KB5066130 Update          29/11/2025 0:00:00
+KB5066790 Security Update 28/11/2025 0:00:00
+KB5011048 Update          28/11/2025 0:00:00
+KB5015684 Update          04/12/2023 0:00:00
+KB5032907 Update          04/12/2023 0:00:00
+
+
+
+[3] SERVICIOS DE BASE DE DATOS, RED Y CONTENEDORES
+
+Name         DisplayName                                                             Status StartType
+----         -----------                                                             ------ ---------
+mpssvc       Firewall de Windows Defender                                           Running Automatic
+TermService  Servicios de Escritorio remoto                                         Stopped    Manual
+UmRdpService Redirector de puerto en modo usuario de Servicios de Escritorio remoto Stopped    Manual
+WinDefend    Servicio Antivirus de Microsoft Defender                               Running Automatic
+WinRM        Administración remota de Windows (WS-Management)                       Stopped    Manual
+
+
+
+[4] ESTADO DEL FIREWALL DE WINDOWS
+
+Name    Enabled DefaultInboundAction DefaultOutboundAction
+----    ------- -------------------- ---------------------
+Domain     True        NotConfigured         NotConfigured
+Private    True        NotConfigured         NotConfigured
+Public     True        NotConfigured         NotConfigured
+
+
+
