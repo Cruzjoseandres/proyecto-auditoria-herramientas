@@ -21,3 +21,5 @@
         Request URI: /api/notas?estudiante_id=1
     Host: 172.28.0.20:8080\r\n
     [Full request URI: http://172.28.0.20:8080/api/notas?estudiante_id=1]
+    [Request URI: /api/notas?estudiante_id=1]
+    [Full request URI: http://172.28.0.20:8080/api/notas?estudiante_id=1]

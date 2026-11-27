@@ -1,6 +1,6 @@
-Starting Nmap 7.95 ( https://nmap.org ) at 2026-11-26 03:54 UTC
+Starting Nmap 7.95 ( https://nmap.org ) at 2026-11-27 00:10 UTC
 Nmap scan report for elbuensaber-db.lab_docker_el_buen_saber_elbuensaber_net (172.28.0.10)
-Host is up (0.000082s latency).
+Host is up (0.000022s latency).
 
 PORT     STATE  SERVICE    VERSION
 80/tcp   closed http
@@ -9,10 +9,10 @@ PORT     STATE  SERVICE    VERSION
 3306/tcp closed mysql
 5432/tcp open   postgresql PostgreSQL DB 9.6.0 or later
 8080/tcp closed http-proxy
-MAC Address: DE:97:28:A9:55:54 (Unknown)
+MAC Address: B2:A8:11:BA:22:FA (Unknown)
 
 Nmap scan report for elbuensaber-api.lab_docker_el_buen_saber_elbuensaber_net (172.28.0.20)
-Host is up (0.00045s latency).
+Host is up (0.000053s latency).
 
 PORT     STATE  SERVICE    VERSION
 80/tcp   closed http
@@ -21,7 +21,7 @@ PORT     STATE  SERVICE    VERSION
 3306/tcp closed mysql
 5432/tcp closed postgresql
 8080/tcp open   http       Werkzeug httpd 3.1.9 (Python 3.12.16)
-MAC Address: 9A:65:DF:4B:8E:3B (Unknown)
+MAC Address: 7A:7A:83:95:67:DD (Unknown)
 
 Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
-Nmap done: 2 IP addresses (2 hosts up) scanned in 8.65 seconds
+Nmap done: 2 IP addresses (2 hosts up) scanned in 6.47 seconds

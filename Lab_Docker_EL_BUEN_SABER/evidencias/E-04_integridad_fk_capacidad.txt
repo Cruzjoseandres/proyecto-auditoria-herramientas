@@ -1,30 +1,33 @@
    table_name   |    constraint_name    | constraint_type 
 ----------------+-----------------------+-----------------
  calificaciones | 2200_16402_1_not_null | CHECK
+ estudiantes    | 2200_16395_8_not_null | CHECK
  estudiantes    | 2200_16395_7_not_null | CHECK
  estudiantes    | 2200_16395_6_not_null | CHECK
+ estudiantes    | 2200_16395_5_not_null | CHECK
  estudiantes    | 2200_16395_1_not_null | CHECK
  estudiantes    | 2200_16395_2_not_null | CHECK
- estudiantes    | 2200_16395_3_not_null | CHECK
- estudiantes    | 2200_16395_5_not_null | CHECK
  estudiantes    | 2200_16395_4_not_null | CHECK
+ estudiantes    | 2200_16395_3_not_null | CHECK
  pagos          | 2200_16409_1_not_null | CHECK
+ universidades  | 2200_16389_6_not_null | CHECK
+ universidades  | 2200_16389_5_not_null | CHECK
  universidades  | 2200_16389_4_not_null | CHECK
  universidades  | 2200_16389_3_not_null | CHECK
  universidades  | 2200_16389_2_not_null | CHECK
  universidades  | 2200_16389_1_not_null | CHECK
-(13 rows)
+(16 rows)
 
  id_calificacion | id_universidad | id_estudiante |        materia        |  nota  
 -----------------+----------------+---------------+-----------------------+--------
-               4 | UNI-03         |             4 | Redes de Computadoras | 135.00
-               5 | UNI-04         |             5 | Seguridad Informática | -10.00
-               6 | UNI-05         |          9999 | Sistemas Operativos   |  65.00
+             121 | UNI-03         |            21 | Redes de Computadoras | 135.00
+             122 | UNI-04         |            31 | Seguridad Informática | -10.00
+             123 | UNI-05         |          9999 | Sistemas Operativos   |  65.00
 (3 rows)
 
- id_pago | id_universidad | id_estudiante | monto_bs 
----------+----------------+---------------+----------
-       3 | UNI-06         |          8888 |  -350.00
+ id_pago | id_universidad | id_estudiante |          concepto          | monto_bs 
+---------+----------------+---------------+----------------------------+----------
+      61 | UNI-06         |          8888 | Pago sin estudiante válido |  -350.00
 (1 row)
 
    tablename    |      indexname      
@@ -34,4 +37,9 @@
  pagos          | pagos_pkey
  universidades  | universidades_pkey
 (4 rows)
+
+ total_estudiantes | total_calificaciones | total_pagos 
+-------------------+----------------------+-------------
+                60 |                  123 |          61
+(1 row)
 

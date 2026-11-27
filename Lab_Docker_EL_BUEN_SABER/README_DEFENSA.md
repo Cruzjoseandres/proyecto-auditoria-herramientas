@@ -1,34 +1,51 @@
-# Laboratorio Portable en Docker — Auditoría de Bases de Datos (EL BUEN SABER)
+# Guión de Demostración Funcional en Tiempo Real — EL BUEN SABER
 
-Este entorno reproduce de manera controlada y 100 % portable los escenarios de riesgo `R-01` a `R-09` de **EL BUEN SABER** para demostrar todas las herramientas en vivo en cualquier laptop con Docker Desktop.
+Este guión permite ejecutar y demostrar en vivo **todas las herramientas de auditoría** en tu laptop (sin depender de capturas ni internet durante la defensa).
 
-## 1. Requisitos
-- Docker Desktop encendido.
-- Opcional para demo visual en Windows: **DBeaver Community**, **Wireshark**, **WinAudit**, **TCPView** y **Autoruns**.
+## 0. Preparación Previa (10 minutos antes de entrar al aula)
 
-## 2. Levantar el laboratorio en 10 segundos
+1. Abrir una terminal PowerShell en `Lab_Docker_EL_BUEN_SABER`.
+2. Ejecutar `.\scripts_windows\arrancar_lab.ps1` y verificar que los 3 contenedores (`elbuensaber-db`, `elbuensaber-api`, `elbuensaber-auditor`) estén `Up (healthy)`.
+3. Abrir las herramientas visuales listas en barra de tareas:
+   - Navegador con `http://localhost:8085/api/universidades` y `http://localhost:8085/api/notas?estudiante_id=1`.
+   - **TCPView** (`Downloads\TCPView\tcpview64.exe`), **Autoruns** (`Downloads\Autoruns\Autoruns64.exe`) y **WinAudit** (`Downloads\WinAudit\WinAudit_3_4_6.exe`).
+   - **DBeaver** (si está instalado) o consola `psql` conectada a `localhost:5433` (`elbuensaber_prod`, usuario `postgres`, clave `lab_postgres_weak123`).
+
+---
+
+## 1. Secuencia en Vivo Sugerida (2 a 3 minutos efectivos durante/tras Diapositiva 6)
+
+### Prueba 1 — Catálogos PostgreSQL (`psql` / DBeaver) → Demuestra `HAL-01`, `HAL-03`, `HAL-04`, `HAL-05`, `HAL-09`
 ```powershell
-cd 03_Proyecto_Auditoria\02_Papeles_de_Trabajo_y_Evidencias\Lab_Docker_EL_BUEN_SABER
-$env:COMPOSE_BAKE = "false"
-docker compose up -d --build
+wsl -e bash -c "docker exec elbuensaber-auditor bash -c \"PGPASSWORD=lab_postgres_weak123 psql -h 172.28.0.10 -U postgres -d elbuensaber_prod -c 'SELECT rolname, rolsuper, rolcanlogin, rolvaliduntil FROM pg_roles WHERE rolname NOT LIKE '\''pg_%'\'' ORDER BY rolname; SELECT tablename, rowsecurity FROM pg_tables WHERE schemaname='\''public'\''; SELECT name, setting FROM pg_settings WHERE name IN ('\''ssl'\'','\''logging_collector'\'','\''log_statement'\'','\''listen_addresses'\'');'\""
 ```
-*(En Mac/Linux usar `COMPOSE_BAKE=false docker compose up -d --build`.)*
+*Qué explicar:* 4 de 5 roles son superusuario incluida la cuenta de excolaborador `dev_exempleado_carlos` sin caducidad; `rowsecurity = f` en las 4 tablas compartidas por las 6 universidades; `ssl = off` y `logging_collector = off`.
 
-## 3. Datos de conexión local para DBeaver / pgAdmin (Demo en vivo)
-- **Host:** `localhost`
-- **Puerto:** `5433` *(mapeado al puerto estándar interno `5432` de PostgreSQL en Docker)*
-- **Base de datos:** `elbuensaber_prod` *(también visibles `elbuensaber_qa` y `elbuensaber_dev` en la misma instancia)*
-- **Usuario:** `postgres` *(o `app_saas_admin`)*
-- **Contraseña de laboratorio:** `lab_postgres_weak123` *(o `lab_app_pass`)*
-- **API HTTP vulnerable (sin TLS):** `http://localhost:8085/api/notas?estudiante_id=1`
-
-## 4. Ejecutar toda la batería de pruebas reales (Nmap, Wireshark/tshark, SQLmap, psql/pg_dump)
+### Prueba 2 — Respaldos inseguros y fallo de restauración (`pg_restore`) → Demuestra `HAL-02`
 ```powershell
-docker exec elbuensaber-auditor /usr/local/bin/run_audit_lab.sh
+wsl -e bash -c "docker exec elbuensaber-auditor bash -c 'pg_restore -l /evidencias/backup_corrupto_test.dump || true'"
 ```
-Todas las evidencias generadas se guardan automáticamente en la carpeta `evidencias/` (`E-01` a `E-09`).
+*Qué explicar:* La prueba real falla de inmediato (`unsupported version 95.67`), demostrando que sin pruebas periódicas de restauración la empresa no detecta copias dañadas ni permisos abiertos `777`.
 
-## 5. Apagar el laboratorio al finalizar la defensa
+### Prueba 3 — Escaneo de red y puertos (`Nmap`) → Demuestra `HAL-07`
 ```powershell
-docker compose down -v
+wsl -e bash -c "docker exec elbuensaber-auditor nmap -sV -Pn -p 80,443,3306,5432,8080,1433 172.28.0.10 172.28.0.20"
 ```
+*Qué explicar:* Expone `5432/tcp` (PostgreSQL) y `8080/tcp` (`Werkzeug httpd` de desarrollo sin HTTPS).
+
+### Prueba 4 — Tráfico sin TLS en texto plano (`tcpdump` / `tshark` / Wireshark) → Demuestra `HAL-04`
+```powershell
+wsl -e bash -c "docker exec elbuensaber-auditor tshark -r /evidencias/E-07_trafico_sin_tls.pcap -Y http -V | grep -E 'Full request URI|usuario|password'"
+```
+*Qué explicar:* Las credenciales `app_saas_admin` viajan completamente legibles en texto plano al autenticarse en `/api/login`.
+
+### Prueba 5 — Inyección SQL en tiempo real (`SQLmap`) → Demuestra `HAL-06`
+```powershell
+wsl -e bash -c "docker exec elbuensaber-auditor python3 /opt/sqlmap/sqlmap.py -u 'http://172.28.0.20:8080/api/notas?estudiante_id=1' --batch --banner --dbs"
+```
+*Qué explicar:* Confirma los 5 vectores de inyección SQL explotables sobre `/api/notas` y extrae el banner `PostgreSQL 16` y los esquemas bajo privilegios de superusuario.
+
+### Prueba 6 — Herramientas de host Windows (`TCPView`, `Autoruns`, `WinAudit`) → Demuestra `HAL-07`
+- Mostrar en ventana **TCPView** los puertos locales `5433` y `8085` activos junto a los puertos del sistema (`135`, `139`, `445`).
+- Mostrar en ventana **Autoruns** las firmas digitales verificadas de binarios críticos del sistema y entradas de inicio de usuario.
+- Mostrar en **WinAudit** el inventario del sistema operativo, parches al día y estado de firewall.

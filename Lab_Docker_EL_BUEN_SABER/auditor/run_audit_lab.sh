@@ -23,7 +23,7 @@ PGPASSWORD=lab_postgres_weak123 psql -h 172.28.0.10 -U postgres -d elbuensaber_p
 SELECT name, setting FROM pg_settings
 WHERE name IN ('ssl','listen_addresses','logging_collector','log_statement','log_connections','log_disconnections','password_encryption')
 ORDER BY name;
-SELECT id_estudiante, id_universidad, ci_documento, correo, password_portal FROM estudiantes LIMIT 5;
+SELECT id_estudiante, id_universidad, nombre_completo, ci_documento, correo, password_portal FROM estudiantes ORDER BY id_estudiante LIMIT 8;
 " > /evidencias/E-03_cifrado_y_logs_bd.txt 2>&1
 
 echo "=== [E-04] Integridad referencial (FK/CHECK), anomalías e índices (R-09) ==="
@@ -32,9 +32,10 @@ SELECT tc.table_name, tc.constraint_name, tc.constraint_type
 FROM information_schema.table_constraints tc
 WHERE tc.table_schema = 'public' AND tc.constraint_type IN ('FOREIGN KEY','CHECK')
 ORDER BY tc.table_name;
-SELECT id_calificacion, id_universidad, id_estudiante, materia, nota FROM calificaciones WHERE nota < 0 OR nota > 100 OR id_estudiante NOT IN (SELECT id_estudiante FROM estudiantes);
-SELECT id_pago, id_universidad, id_estudiante, monto_bs FROM pagos WHERE monto_bs <= 0 OR id_estudiante NOT IN (SELECT id_estudiante FROM estudiantes);
+SELECT id_calificacion, id_universidad, id_estudiante, materia, nota FROM calificaciones WHERE nota < 0 OR nota > 100 OR id_estudiante NOT IN (SELECT id_estudiante FROM estudiantes) ORDER BY id_calificacion;
+SELECT id_pago, id_universidad, id_estudiante, concepto, monto_bs FROM pagos WHERE monto_bs <= 0 OR id_estudiante NOT IN (SELECT id_estudiante FROM estudiantes) ORDER BY id_pago;
 SELECT tablename, indexname FROM pg_indexes WHERE schemaname = 'public' ORDER BY tablename;
+SELECT (SELECT COUNT(*) FROM estudiantes) AS total_estudiantes, (SELECT COUNT(*) FROM calificaciones) AS total_calificaciones, (SELECT COUNT(*) FROM pagos) AS total_pagos;
 " > /evidencias/E-04_integridad_fk_capacidad.txt 2>&1
 
 echo "=== [E-05] Prueba controlada de respaldo y restauración con pg_dump / pg_restore (R-02) ==="
@@ -44,8 +45,8 @@ echo "=== [E-05] Prueba controlada de respaldo y restauración con pg_dump / pg_
   echo "--- Prueba 2: Generación de backup lógico y verificación de tamaño ---"
   PGPASSWORD=lab_postgres_weak123 pg_dump -h 172.28.0.10 -U postgres -d elbuensaber_prod -f /evidencias/backup_prueba_auditoria.sql 2>&1
   ls -lh /evidencias/backup_prueba_auditoria.sql
-  echo "--- Verificación de texto plano en respaldo (primeras líneas COPY/INSERT) ---"
-  grep -n -E "Ana Lucía|8241901-SC|CTA-LAB" /evidencias/backup_prueba_auditoria.sql | head -n 5
+  echo "--- Verificación de texto plano en respaldo (primeras líneas con PII y cuentas) ---"
+  grep -n -E "Ana Lucía|8241901-SC|CTA-LAB" /evidencias/backup_prueba_auditoria.sql | head -n 6
 } > /evidencias/E-05_respaldos_y_restauracion.txt 2>&1
 
 echo "=== [E-06] Escaneo de red y puertos expuestos con Nmap (R-07) ==="

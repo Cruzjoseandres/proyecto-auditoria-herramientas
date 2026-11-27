@@ -1,5 +1,5 @@
-total 20
-drwxrwxrwx    2 postgres postgres      4096 Nov 26 03:53 .
-drwx------   20 postgres postgres      4096 Nov 26 03:53 ..
--rwxrwxrwx    1 postgres postgres      8022 Nov 26 03:53 elbuensaber_prod_full.sql
--rwxrwxrwx    1 postgres postgres        30 Nov 26 03:53 elbuensaber_semanal_corrupto.dump
+total 36
+drwxrwxrwx    2 postgres postgres      4096 Nov 27 00:10 .
+drwx------   20 postgres postgres      4096 Nov 27 00:10 ..
+-rwxrwxrwx    1 postgres postgres     24406 Nov 27 00:10 elbuensaber_prod_full.sql
+-rwxrwxrwx    1 postgres postgres        30 Nov 27 00:10 elbuensaber_semanal_corrupto.dump

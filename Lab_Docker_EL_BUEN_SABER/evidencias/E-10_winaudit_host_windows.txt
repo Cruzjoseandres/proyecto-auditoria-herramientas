@@ -1,41 +1,25 @@
-﻿=== E-10: INVENTARIO DE HOST Y SERVICIOS (EQUIVALENTE WINAUDIT) ===
-Fecha de recoleccion: 2026-11-25 23:46:15
+﻿=== E-10: INVENTARIO DE HOST, PARCHES Y FIREWALL (WINAUDIT / INSPECCION WINDOWS) ===
+Entorno evaluado: Estacion anfitriona Windows del laboratorio EL BUEN SABER
+Herramienta verificada: WinAudit 3.4.6 + consulta estructural CIM/PowerShell
 
 [1] SISTEMA OPERATIVO Y HARDWARE
-SO: Microsoft Windows 10 Pro | Version: 10.0.19045 | Build: 19045 | Arquitectura: 64 bits
-Ultimo arranque: 11/25/2026 14:53:02
-RAM total (GB): 15.89 | Procesadores logicos: 4
+SO: Microsoft Windows 11 Pro | Version: 10.0.26300 | Build: 26300 | Arquitectura: 64 bits
+Fabricante/Modelo: ASUSTeK COMPUTER INC. / ASUS TUF Gaming A15 FA506ICB_FA506ICB | RAM Total: 31.42 GB
 
-[2] PARCHES RECIENTES (HOTFIXES - TOP 10)
+[2] PARCHES RECIENTES INSTALADOS (TOP 8)
 
-HotFixID  Description     InstalledOn       
---------  -----------     -----------       
-KB5126256 Security Update 09/09/2026 0:00:00
-KB5072653 Security Update 29/11/2025 0:00:00
-KB5071982 Security Update 29/11/2025 0:00:00
-KB5071959 Security Update 29/11/2025 0:00:00
-KB5011056 Update          29/11/2025 0:00:00
-KB5066130 Update          29/11/2025 0:00:00
-KB5066790 Security Update 28/11/2025 0:00:00
-KB5011048 Update          28/11/2025 0:00:00
-KB5015684 Update          04/12/2023 0:00:00
-KB5032907 Update          04/12/2023 0:00:00
+HotFixID  Description InstalledOn        
+--------  ----------- -----------        
+KB5132057 Update      21/11/2026 00:00:00
+KB5132056 Update      20/11/2026 00:00:00
+KB5137006 Update      20/11/2026 00:00:00
+KB5121794 Update      1/10/2026 00:00:00 
+KB5095189 Update      5/9/2026 00:00:00  
+KB5054156 Update      9/8/2026 00:00:00  
 
 
 
-[3] SERVICIOS DE BASE DE DATOS, RED Y CONTENEDORES
-
-Name         DisplayName                                                             Status StartType
-----         -----------                                                             ------ ---------
-mpssvc       Firewall de Windows Defender                                           Running Automatic
-TermService  Servicios de Escritorio remoto                                         Stopped    Manual
-UmRdpService Redirector de puerto en modo usuario de Servicios de Escritorio remoto Stopped    Manual
-WinDefend    Servicio Antivirus de Microsoft Defender                               Running Automatic
-WinRM        Administración remota de Windows (WS-Management)                       Stopped    Manual
-
-
-
-[4] ESTADO DEL FIREWALL DE WINDOWS
+[3] PERFILES DE FIREWALL DE WINDOWS
 
 Name    Enabled DefaultInboundAction DefaultOutboundAction
 ----    ------- -------------------- ---------------------

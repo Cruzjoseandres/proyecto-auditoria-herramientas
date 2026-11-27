@@ -9,12 +9,15 @@
  ssl                 | off
 (7 rows)
 
- id_estudiante | id_universidad | ci_documento |           correo           | password_portal 
----------------+----------------+--------------+----------------------------+-----------------
-             1 | UNI-01         | 8241901-SC   | ana.rojas@ejemplo-u1.edu   | ana2026
-             2 | UNI-01         | 7910234-SC   | luis.castro@ejemplo-u1.edu | luis1234
-             3 | UNI-02         | 6349120-SC   | camila.p@ejemplo-u2.edu    | camila99
-             4 | UNI-03         | 5412890-CB   | diego.m@ejemplo-u3.edu     | diego2026
-             5 | UNI-04         | 4891023-LP   | sofia.v@ejemplo-u4.edu     | sofia456
-(5 rows)
+ id_estudiante | id_universidad |       nombre_completo        | ci_documento |              correo              | password_portal 
+---------------+----------------+------------------------------+--------------+----------------------------------+-----------------
+             1 | UNI-01         | Ana Lucía Rojas Méndez       | 8241901-SC   | ana.rojas@ejemplo-u1.edu         | ana2026
+             2 | UNI-01         | Luis Fernando Castro         | 7910234-SC   | luis.castro@ejemplo-u1.edu       | luis1234
+             3 | UNI-01         | Carlos Eduardo Vacaflores    | 8452109-SC   | carlos.vacaflores@ejemplo-u1.edu | carlos2026
+             4 | UNI-01         | Gabriela Terrazas Justiniano | 9120455-SC   | gabriela.terrazas@ejemplo-u1.edu | gaby9876
+             5 | UNI-01         | Rodrigo Paniagua Saucedo     | 8812341-SC   | rodrigo.paniagua@ejemplo-u1.edu  | rodri2026
+             6 | UNI-01         | Natalia Ortiz Melgar         | 9341208-SC   | natalia.ortiz@ejemplo-u1.edu     | nati4321
+             7 | UNI-01         | Sebastián Añez Hurtado       | 8675432-SC   | sebastian.anez@ejemplo-u1.edu    | sebas2026
+             8 | UNI-01         | Mariana Céspedes Roca        | 9021876-SC   | mariana.cespedes@ejemplo-u1.edu  | mariana01
+(8 rows)
 

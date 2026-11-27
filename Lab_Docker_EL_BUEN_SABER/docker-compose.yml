@@ -53,6 +53,7 @@ services:
   auditor:
     build: ./auditor
     container_name: elbuensaber-auditor
+    restart: unless-stopped
     depends_on:
       db:
         condition: service_healthy
